@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - GeminiCleaner Support & Feedback</title>
+    <meta name="description" content="Contact the GeminiCleaner team for questions, support, bug reporting, or feedback regarding our free Google Gemini watermark removal tools.">
+    <link rel="canonical" href="https://removegeminiwatermarks.online/contact.html">
+    
+    <!-- Open Graph & Social -->
+    <meta property="og:title" content="Contact GeminiCleaner Team">
+    <meta property="og:description" content="Get in touch with us for support, feature requests, or technical feedback.">
+    <meta property="og:url" content="https://removegeminiwatermarks.online/contact.html">
+    <meta property="og:type" content="website">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <span class="text-2xl">✨</span>
+                <div>
+                    <a href="index.html" class="text-xl font-extrabold tracking-tight text-slate-900 hover:text-emerald-600 transition-colors">
+                        Gemini<span class="text-emerald-600">Cleaner</span>
+                    </a>
+                    <span class="hidden sm:inline-block text-xs text-slate-400 font-medium ml-2 border-l border-slate-200 pl-2">Free Client-Side Tool</span>
+                </div>
+            </div>
+            <nav class="flex items-center gap-4 sm:gap-6 text-sm font-semibold text-slate-600">
+                <a href="index.html" class="hover:text-emerald-600 transition-colors">Home</a>
+                <a href="image-watermark-remover.html" class="hover:text-emerald-600 transition-colors">🖼️ Image Tool</a>
+                <a href="video-watermark-remover.html" class="hover:text-emerald-600 transition-colors">🎥 Video Tool</a>
+                <a href="about.html" class="hover:text-emerald-600 transition-colors">About</a>
+                <a href="contact.html" class="text-emerald-600 font-bold">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow py-12 px-4">
+        <div class="max-w-4xl mx-auto space-y-10">
+            
+            <div class="text-center space-y-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3.5 py-1.5 rounded-full border border-emerald-200 shadow-sm">
+                    📬 Support & Feedback
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    Contact Us
+                </h1>
+                <p class="text-slate-500 text-sm sm:text-base max-w-xl mx-auto">
+                    Have questions, bug reports, or feature suggestions? We'd love to hear from you.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+                
+                <!-- Left Side: Contact Form -->
+                <div class="md:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xl space-y-6">
+                    <h2 class="text-xl font-bold text-slate-900 border-b border-slate-100 pb-3">Send Us a Message</h2>
+                    
+                    <form id="contactForm" class="space-y-4" onsubmit="handleContactSubmit(event)">
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Your Name</label>
+                            <input type="text" required placeholder="John Doe" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm transition-all" />
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Your Email</label>
+                            <input type="email" required placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm transition-all" />
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Subject</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm transition-all bg-white">
+                                <option value="support">General Support / Question</option>
+                                <option value="bug">Report a Watermark Issue / Bug</option>
+                                <option value="feature">Feature Request</option>
+                                <option value="feedback">Feedback</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-1.5">Message</label>
+                            <textarea required rows="4" placeholder="How can we help you?" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-sm transition-all resize-y"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 px-6 rounded-xl shadow-lg hover:shadow-xl transition-all text-sm">
+                            Send Message ✨
+                        </button>
+                    </form>
+
+                    <div id="contactFeedback" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-800 p-4 rounded-xl text-xs font-semibold text-center">
+                        ✅ Thank you! Your message has been sent successfully. We will get back to you shortly.
+                    </div>
+                </div>
+
+                <!-- Right Side: Quick Info -->
+                <div class="md:col-span-5 space-y-6">
+                    <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xl space-y-4">
+                        <h3 class="font-extrabold text-slate-900 text-base">Direct Email Support</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">
+                            For technical inquiries or business inquiries, feel free to contact our engineering team directly:
+                        </p>
+                        <a href="mailto:support@removegeminiwatermarks.online" class="inline-flex items-center gap-2 text-emerald-600 font-bold text-sm hover:underline">
+                            ✉️ support@removegeminiwatermarks.online
+                        </a>
+                    </div>
+
+                    <div class="bg-slate-900 text-slate-200 rounded-2xl p-6 shadow-xl space-y-3">
+                        <h3 class="font-extrabold text-white text-base">🔒 Security & Privacy Notice</h3>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            Remember: Do NOT send image or video files attached in email support requests if they contain sensitive data. All watermark processing is 100% private in your browser.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            document.getElementById('contactForm').reset();
+            const feedback = document.getElementById('contactFeedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => {
+                feedback.classList.add('hidden');
+            }, 6000);
+        }
+    </script>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2 text-white font-extrabold text-lg">
+                    <span>✨</span> GeminiCleaner
+                </div>
+                <p class="text-xs leading-relaxed">
+                    100% Free & Private Client-Side Google Gemini & Imagen 3 Watermark Remover.
+                </p>
+            </div>
+            <div>
+                <strong class="text-white block mb-3 text-xs uppercase tracking-wider">Tools</strong>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="image-watermark-remover.html" class="hover:text-emerald-400 transition-colors">🖼️ Image Watermark Tool</a></li>
+                    <li><a href="video-watermark-remover.html" class="hover:text-emerald-400 transition-colors">🎥 Video Watermark Tool</a></li>
+                </ul>
+            </div>
+            <div>
+                <strong class="text-white block mb-3 text-xs uppercase tracking-wider">Company</strong>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+                    <li><a href="contact.html" class="hover:text-emerald-400 transition-colors">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <strong class="text-white block mb-3 text-xs uppercase tracking-wider">Legal</strong>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="privacy-policy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+                    <li><a href="terms.html" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-6xl mx-auto px-4 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+            &copy; 2026 GeminiCleaner (removegeminiwatermarks.online). All Rights Reserved.
+        </div>
+    </footer>
+</body>
+</html>

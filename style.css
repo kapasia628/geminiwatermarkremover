@@ -1,0 +1,27 @@
+/* Supporting Custom Styles for GeminiCleaner */
+
+.tab-btn.active {
+    background-color: #ffffff;
+    color: #059669;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.dropzone.dragover {
+    background-color: #ecfdf5 !important;
+    border-color: #10b981 !important;
+}
+
+#brush-toggle-btn.active {
+    background-color: #10b981;
+    color: #ffffff;
+    border-color: #059669;
+}
+
+.touchup-hint {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}

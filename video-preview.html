@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Veo Video Watermark Remover - Free Online AI Video Cleaner</title>
+  <meta name="description" content="Free client-side tool to remove Google Gemini and Veo AI video watermarks. WebCodecs hardware accelerated frame cleaning with zero quality loss.">
+  <meta name="keywords" content="gemini video watermark remover, gemini veo watermark remover, remove watermark from ai video, free video watermark remover online, removegeminiwatermarks.online">
+  <link rel="canonical" href="https://removegeminiwatermarks.online/video-preview.html">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://removegeminiwatermarks.online/video-preview.html">
+  <meta property="og:title" content="Gemini Veo Video Watermark Remover - Free Online AI Video Cleaner">
+  <meta property="og:description" content="Erase Google Gemini & Veo video watermarks in real-time with WebCodecs GPU acceleration and zero quality loss.">
+  <meta property="og:site_name" content="GeminiCleaner">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://removegeminiwatermarks.online/video-preview.html">
+  <meta name="twitter:title" content="Gemini Veo Video Watermark Remover - Free Online AI Video Cleaner">
+  <meta name="twitter:description" content="Erase Google Gemini & Veo video watermarks in real-time with WebCodecs GPU acceleration and zero quality loss.">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Gemini Veo Video Watermark Remover",
+    "url": "https://removegeminiwatermarks.online/video-preview.html",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript and WebCodecs support",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Free client-side video watermark remover for Google Gemini and Veo AI videos using WebCodecs and GPU hardware acceleration."
+  }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+      tailwind.config = {
+          theme: {
+              extend: {
+                  fontFamily: {
+                      sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                  }
+              }
+          }
+      }
+  </script>
+
+  <style>
+    /* Fixed Video Player Layout Styles */
+    .compare-player {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: #0f172a;
+      width: 100%;
+      aspect-ratio: 16/9;
+      position: relative;
+      border-radius: 1rem 1rem 0 0;
+      overflow: hidden;
+    }
+    .compare-pane {
+      background: #090d16;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .compare-pane video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: #94a3b8;
+      font-size: 0.875rem;
+      font-weight: 600;
+      pointer-events: none;
+      line-height: 1.4;
+    }
+    .play-toggle[data-playing="true"]::before { content: "⏸"; }
+    .play-toggle[data-playing="false"]::before { content: "▶"; }
+
+    .dropzone[data-dragging="true"] {
+      border-color: #10b981 !important;
+      background-color: #ecfdf5 !important;
+    }
+
+    .status[data-tone="error"] { color: #ef4444; background-color: #fef2f2; border-color: #fca5a5; }
+    .status[data-tone="warn"] { color: #d97706; background-color: #fffbeb; border-color: #fcd34d; }
+    .status[data-tone="success"] { color: #059669; background-color: #ecfdf5; border-color: #a7f3d0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col font-sans">
+  
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+              <span class="text-2xl">✨</span>
+              <div>
+                  <a href="index.html" class="text-xl font-extrabold tracking-tight text-slate-900 hover:text-emerald-600 transition-colors">
+                      Gemini<span class="text-emerald-600">Cleaner</span>
+                  </a>
+                  <span class="hidden sm:inline-block text-xs text-slate-400 font-medium ml-2 border-l border-slate-200 pl-2">Free Client-Side Tool</span>
+              </div>
+          </div>
+          <nav class="flex items-center gap-4 sm:gap-6 text-sm font-semibold text-slate-600">
+              <a href="index.html" class="hover:text-emerald-600 transition-colors">Home</a>
+              <a href="dev-preview.html" class="hover:text-emerald-600 transition-colors">🖼️ Image Tool</a>
+              <a href="video-preview.html" class="text-emerald-600 font-bold">🎥 Video Tool</a>
+              <a href="about.html" class="hover:text-emerald-600 transition-colors">About</a>
+              <a href="contact.html" class="hover:text-emerald-600 transition-colors">Contact</a>
+          </nav>
+      </div>
+  </header>
+
+  <main class="flex-grow py-8 px-4">
+    <div class="max-w-6xl mx-auto">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Column: Video Comparison Player Card -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+            
+            <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🎥</span>
+                <h2 class="text-base font-extrabold text-slate-900">Side-by-Side Video Comparison</h2>
+              </div>
+              <span id="progressText" class="text-xs font-bold text-slate-500 bg-slate-200 px-3 py-1 rounded-full">
+                Waiting for Video
+              </span>
+            </div>
+
+            <!-- Video Player Display Container -->
+            <div id="comparePlayer" class="compare-player">
+              <div class="compare-pane">
+                <video id="originalVideo" playsinline preload="metadata"></video>
+                <span class="badge absolute top-3 left-3 bg-slate-900/80 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded shadow z-20">
+                  Before (Original)
+                </span>
+                <div id="originalEmpty" class="empty">
+                  Drag & Drop or Click to Select Video
+                </div>
+              </div>
+              
+              <div class="compare-pane">
+                <video id="processedVideo" playsinline preload="metadata" muted></video>
+                <span id="afterBadge" class="badge absolute top-3 left-3 bg-emerald-600/90 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded shadow z-20" hidden>
+                  After (Clean)
+                </span>
+                <div id="processedEmpty" class="empty">
+                  Clean Video will display here after processing
+                </div>
+              </div>
+            </div>
+
+            <!-- Playback Control Bar -->
+            <div class="compare-controls bg-white p-4 border-t border-slate-200 flex items-center gap-4">
+              <button id="playPauseBtn" class="play-toggle w-10 h-10 rounded-full border border-slate-300 hover:bg-slate-100 flex items-center justify-center font-bold text-slate-700 transition-colors shadow-sm" type="button" data-playing="false" disabled></button>
+              <input id="scrubber" class="flex-1 accent-emerald-600 cursor-pointer h-2 bg-slate-200 rounded-lg" type="range" min="0" max="1000" value="0" disabled>
+              <span id="timeLabel" class="time-label text-xs font-mono font-bold text-slate-600 min-w-[70px] text-right">0:00 / 0:00</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Right Column: Upload, Processing Controls & Details -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <!-- Dropzone Card -->
+          <div id="dropzone" class="dropzone bg-white rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center hover:bg-emerald-50/30 hover:border-emerald-400 transition-all cursor-pointer shadow-md">
+            <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto mb-3 text-2xl shadow-sm">
+              🎥
+            </div>
+            <strong class="text-slate-900 font-extrabold text-lg block mb-1">Select Gemini Video File</strong>
+            <span class="muted text-xs text-slate-500 block mb-4">Supports MP4, WebM, MOV (Max 200MB). 100% Private Client-Side Processing.</span>
+            <span class="inline-block bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-md text-xs transition-all">
+              Choose Video File
+            </span>
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime,video/*" hidden>
+          </div>
+
+          <!-- Processing Panel Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-xl space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="font-extrabold text-slate-900 text-base">Automatic AI Processing</h3>
+              <span class="text-xs bg-emerald-100 text-emerald-700 font-bold px-2.5 py-1 rounded-md">WebCodecs GPU</span>
+            </div>
+
+            <div id="autoPresetSummary" class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs">
+              <strong class="text-slate-900 font-bold block mb-1">AI Watermark Cleaner</strong>
+              <span class="text-slate-500 leading-relaxed block">Detects Gemini video watermarks and cleans them using WebCodecs & local AI.</span>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="space-y-1.5">
+              <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                <div id="progressBar" class="bg-gradient-to-r from-emerald-500 to-teal-500 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Status Message Badge -->
+            <div id="status" class="status rounded-xl p-3 text-xs font-semibold border" data-tone="info">
+              Ready to select video.
+            </div>
+
+            <!-- Actions Buttons -->
+            <div class="space-y-3 pt-2">
+              <button id="processBtn" class="primary w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold py-3 px-4 rounded-xl shadow-lg shadow-emerald-600/20 text-sm transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5" type="button" disabled>
+                ⚡ Export Clean Video
+              </button>
+
+              <a id="downloadBtn" class="download-link w-full bg-slate-900 hover:bg-black text-white font-bold py-3 px-4 rounded-xl shadow-md text-sm transition-all flex items-center justify-center gap-2" aria-disabled="true">
+                📥 Download Clean Video
+              </a>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button id="detectBtn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-3 rounded-lg text-xs border border-slate-300 transition-all" type="button" disabled>
+                  🔍 Detect Watermark
+                </button>
+                <button id="resetBtn" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 px-3 rounded-lg text-xs border border-slate-300 transition-all" type="button" disabled>
+                  🔄 Reset File
+                </button>
+              </div>
+            </div>
+
+            <!-- Hidden Debug Controls -->
+            <div class="internal-controls" hidden>
+              <span id="alphaGainValue">1.00</span>
+              <input id="alphaGain" type="range" min="0.25" max="1.35" step="0.05">
+              <input id="adaptiveAlpha" type="checkbox">
+              <input id="highQualityCleanup" type="checkbox">
+              <select id="denoiseBackend">
+                <option value="none">Disabled</option>
+              </select>
+              <button id="relocatedReviewPresetBtn" type="button">Preset</button>
+              <span id="edgeDenoiseStrengthValue">0.25</span>
+              <input id="edgeDenoiseStrength" type="range" min="0" max="1" step="0.05">
+              <span id="residualCleanupValue">1.50</span>
+              <input id="residualCleanup" type="range" min="0" max="1.80" step="0.05">
+              <input id="sampleCount" type="number" min="4" max="24" step="1">
+              <input id="videoBitrateMbps" type="number" min="1" max="80" step="0.5">
+              <input id="allowLowConfidence" type="checkbox">
+            </div>
+          </div>
+
+          <!-- Metadata Accordion Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 font-bold text-slate-800 text-xs uppercase tracking-wider">
+              📊 Video Details
+            </div>
+            <div id="metadata"></div>
+          </div>
+
+          <!-- Detection Accordion Card -->
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+            <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 font-bold text-slate-800 text-xs uppercase tracking-wider">
+              🔍 Detection Status
+            </div>
+            <div id="detection"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-12 border-t border-slate-800 text-sm mt-auto">
+      <div class="max-w-6xl mx-auto px-4 grid grid-cols-1 md:grid-cols-4 gap-8 mb-8 text-left">
+          <div class="space-y-3">
+              <div class="flex items-center gap-2 text-white font-extrabold text-lg">
+                  <span>✨</span> GeminiCleaner
+              </div>
+              <p class="text-xs leading-relaxed">
+                  100% Free & Private Client-Side Google Gemini & Imagen 3 Watermark Remover. Zero quality loss with instant browser restoration.
+              </p>
+          </div>
+          <div>
+              <strong class="text-white block mb-3 text-xs uppercase tracking-wider">Tools</strong>
+              <ul class="space-y-2 text-xs">
+                  <li><a href="dev-preview.html" class="hover:text-emerald-400 transition-colors">🖼️ Image Watermark Tool</a></li>
+                  <li><a href="video-preview.html" class="hover:text-emerald-400 transition-colors">🎥 Video Watermark Tool</a></li>
+              </ul>
+          </div>
+          <div>
+              <strong class="text-white block mb-3 text-xs uppercase tracking-wider">Company</strong>
+              <ul class="space-y-2 text-xs">
+                  <li><a href="about.html" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+                  <li><a href="contact.html" class="hover:text-emerald-400 transition-colors">Contact Us</a></li>
+                  <li><a href="index.html#faq" class="hover:text-emerald-400 transition-colors">FAQ & Guides</a></li>
+              </ul>
+          </div>
+          <div>
+              <strong class="text-white block mb-3 text-xs uppercase tracking-wider">Legal</strong>
+              <ul class="space-y-2 text-xs">
+                  <li><a href="privacy-policy.html" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+                  <li><a href="terms.html" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+              </ul>
+          </div>
+      </div>
+      <div class="max-w-6xl mx-auto px-4 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+          &copy; 2026 GeminiCleaner (removegeminiwatermarks.online). All Rights Reserved. 100% Local Browser Security.
+      </div>
+  </footer>
+
+  <script src="video-app.js"></script>
+</body>
+</html>
